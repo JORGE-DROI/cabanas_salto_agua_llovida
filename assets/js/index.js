@@ -18,4 +18,5 @@ cambiar('rustica');
 
 function abrirModal(k) { const a = actividades[k]; mTitulo.textContent = a.titulo; mDesc.textContent = a.desc; let html = ''; for (let i = 1; i <= a.total; i++) { html += `<img src="${a.carpeta}/${a.prefijo}${i}.jpg">` } mGaleria.innerHTML = html; mBtn.href = `https://wa.me/526181267630?text=${encodeURIComponent('Hola, me interesa la actividad ' + a.titulo)}`; modal.classList.add('abierto') }
 function cerrarModal() { modal.classList.remove('abierto') }
-modal.addEventListener('click', e => { if (e.target === modal) cerrarModal() });
+document.getElementById('modal').addEventListener('click', function(e){ if(e.target === this) cerrarModal() });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModal() });
